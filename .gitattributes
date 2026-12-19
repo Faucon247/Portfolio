@@ -1,3 +1,4 @@
 * text=auto
 *.webp binary
 *.jpg binary
+*.cmd text eol=crlf

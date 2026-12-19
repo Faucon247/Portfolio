@@ -4,6 +4,8 @@
 
 Le portfolio contient une partie « Espace privé » : le bouton « Connexion » y mène, et vous arrivez directement au Dashboard. L’adresse `/admin` fonctionne aussi ; sans session, elle affiche la page de connexion. Tant que la session est valide, le portfolio affiche « Retour au Dashboard » et aucune reconnexion n’est demandée.
 
+Sous Windows, double-cliquez sur `Dashboard.cmd` pour lancer le site et ouvrir la connexion, puis sur `Publier.cmd` pour envoyer le contenu public sur GitHub.
+
 ## Gérer le contenu
 
 - **Profil & CV** : identité, textes de présentation, liens LinkedIn, GitHub, ResearchGate et site web, coordonnées, modèle de CV. L’e-mail et le téléphone restent privés tant que la case correspondante n’est pas cochée.

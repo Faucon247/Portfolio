@@ -10,6 +10,8 @@
   },
   "scripts": {
     "start": "node server.js",
+    "dashboard": "node scripts/dashboard.js",
+    "publier": "node scripts/publier.js",
     "setup-admin": "node server.js setup-admin",
     "reset-password": "node server.js reset-password",
     "export": "node scripts/export-static.js",

@@ -13,6 +13,8 @@ npm start
 
 La première commande crée votre compte. Le site s’ouvre ensuite sur `http://127.0.0.1:4173`, le Dashboard sur `/admin`.
 
+Sous Windows, `Dashboard.cmd` fait tout cela d’un double-clic : création du compte au premier lancement, démarrage, puis ouverture de la connexion dans le navigateur.
+
 ## Organisation
 
 | Chemin | Rôle |
@@ -48,29 +50,9 @@ Le portfolio et le Dashboard lisent la même base : une modification publique ap
 - `DATA_DIR`, si le disque persistant est ailleurs que dans `data/` ;
 - `ADMIN_EMAIL` et `ADMIN_PASSWORD` (12 caractères minimum) pour créer le premier compte, à retirer ensuite.
 
-### Exemple : alwaysdata, offre gratuite
+Pour que « Connexion » apparaisse aussi sur GitHub Pages, écrivez ensuite l’adresse de ce site dans la balise `portfolio-dashboard` de `index.html`.
 
-1. Créez un compte, puis ouvrez `https://ssh-[compte].alwaysdata.net` et connectez-vous.
-2. Installez le site et créez votre accès au Dashboard :
-
-```bash
-git clone https://github.com/Faucon247/Portfolio.git portfolio
-cd portfolio
-NODEJS_VERSION=24 node server.js setup-admin
-```
-
-3. Dans **Web > Sites**, ajoutez un site de type **Node.js** en version 24, à l’adresse `[compte].alwaysdata.net`. Retirez cette adresse du site créé par défaut s’il l’utilise déjà.
-   - Commande : `node /home/[compte]/portfolio/server.js`
-   - Répertoire de travail : `/home/[compte]/portfolio`
-   - Environnement : `COOKIE_SECURE=1`
-   - SSL : redirection de HTTP vers HTTPS activée
-4. Pour que « Connexion » apparaisse aussi sur GitHub Pages, écrivez l’adresse du site dans la balise `portfolio-dashboard` de `index.html`.
-
-Pour mettre à jour le site : `cd portfolio && git pull`, puis redémarrez-le dans **Web > Sites**. Le dossier `data/` n’est pas touché.
-
-### Portfolio seul
-
-**Portfolio seul, sur GitHub Pages.** Pages n’exécute pas de serveur : le site s’affiche avec `content/`, sans Dashboard. Pour le mettre à jour, modifiez le contenu dans le Dashboard en local, lancez `npm run export`, puis validez et envoyez le dossier `content/`. Seuls les éléments publics sont exportés.
+**Portfolio seul, sur GitHub Pages.** Pages n’exécute pas de serveur : le site s’affiche avec `content/`, sans Dashboard. Pour le mettre à jour, modifiez le contenu dans le Dashboard en local, puis double-cliquez sur `Publier.cmd` (ou `npm run publier`). Seuls les éléments publics sont envoyés.
 
 Le guide du Dashboard se trouve dans [ADMIN.md](ADMIN.md).
 
