@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071526"><title>Administration — DAO Koboyanda Esaïe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/css/admin.css"><script src="/assets/js/admin.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <a class="skip-link" href="#admin-content">Aller au contenu</a>
+  <aside class="admin-sidebar">
+    <a class="admin-brand" href="/"><span class="brand-mark">D<span>.</span></span><span>DAO KOBOYANDA<br>ESAÏE</span></a>
+    <p class="sidebar-label">ESPACE DE GESTION</p>
+    <nav class="admin-nav" aria-label="Navigation administrateur">
+      <a href="#overview" class="active">Vue d’ensemble</a><a href="#profile-panel">Profil & CV</a><a href="#records-panel">Contenu & dossiers</a><a href="#documents-panel">Documents</a><a href="#import-panel">Importer un CV</a><a href="#account-panel">Sécurité</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="secure-indicator"><i></i> Session sécurisée</span><a href="/?apercu=1">Aperçu avec brouillons ↗</a></div>
+  </aside>
+
+  <main id="admin-content" class="admin-main">
+    <header class="admin-topbar"><div><p class="eyebrow">TABLEAU DE BORD</p><h1>Votre espace de gestion</h1></div><div class="topbar-actions"><span id="admin-email" class="admin-email"></span><a href="/" class="button primary-button">Voir mon portfolio ↗</a><button id="logout-button" class="button subtle-button" type="button">Se déconnecter</button></div></header>
+    <div id="global-message" class="toast" role="status" aria-live="polite"></div>
+
+    <section id="overview" class="overview-grid" aria-label="Résumé du portfolio">
+      <article class="metric-card"><span>CONTENU</span><strong id="metric-records">—</strong><small>contributions, compétences, dossiers, parcours</small></article>
+      <article class="metric-card"><span>DOCUMENTS STOCKÉS</span><strong id="metric-documents">—</strong><small>fichiers privés et publiés</small></article>
+      <article class="metric-card"><span>VISIBILITÉ PUBLIQUE</span><strong id="metric-public">—</strong><small>éléments visibles sur le portfolio</small></article>
+      <article class="metric-card accent-metric"><span>CV ACTIF</span><strong id="metric-template">Classique</strong><small>aperçu et export PDF à jour</small></article>
+    </section>
+
+    <section class="admin-panel" id="profile-panel" aria-labelledby="profile-heading">
+      <div class="panel-heading"><div><p class="eyebrow">IDENTITÉ & PRÉSENTATION</p><h2 id="profile-heading">Profil et CV</h2></div><a class="button subtle-button" href="/cv" target="_blank" rel="noopener">Aperçu du CV ↗</a></div>
+      <form id="profile-form" class="form-grid">
+        <label>Nom complet<input name="fullName" required maxlength="120"></label>
+        <label>Fonction / statut<input name="role" required maxlength="180"></label>
+        <label class="span-two">Spécialité<input name="specialization" required maxlength="220"></label>
+        <label class="span-two">Phrase d’introduction<textarea name="tagline" rows="2" maxlength="1200"></textarea></label>
+        <label class="span-two">À propos<textarea name="about" rows="4" maxlength="4000"></textarea></label>
+        <label class="span-two">Conviction<textarea name="conviction" rows="3" maxlength="1200"></textarea></label>
+        <label>LinkedIn<input name="linkedinUrl" type="url" placeholder="https://www.linkedin.com/in/…" maxlength="1000"></label>
+        <label>GitHub<input name="githubUrl" type="url" placeholder="https://github.com/…" maxlength="1000"></label>
+        <label>ResearchGate<input name="researchgateUrl" type="url" placeholder="https://www.researchgate.net/profile/…" maxlength="1000"></label>
+        <label>Site web<input name="websiteUrl" type="url" placeholder="https://…" maxlength="1000"></label>
+        <label>E-mail de contact<input name="email" type="email" maxlength="254"></label>
+        <label>Téléphone de contact<input name="phone" type="tel" maxlength="80"></label>
+        <label>Modèle de CV<select name="cvTemplate"><option value="classic">Classique — aéré</option><option value="compact">Compact — concis</option></select></label>
+        <label class="check-label"><input name="contactPublic" type="checkbox"><span>Rendre publics mon e-mail et mon téléphone (portfolio et CV)</span></label>
+        <div class="form-actions span-two"><button class="button primary-button" type="submit">Enregistrer le profil</button><a class="button subtle-button" href="/api/public/cv.pdf?download">Télécharger le CV en PDF ↓</a></div>
+      </form>
+    </section>
+
+    <section class="admin-panel" id="records-panel" aria-labelledby="records-heading">
+      <div class="panel-heading"><div><p class="eyebrow">CONTENU DU PORTFOLIO</p><h2 id="records-heading">Contenu & dossiers</h2><p class="muted">Contributions, compétences, dossiers, formations, expériences et publications. Un élément privé reste un brouillon, visible dans l’aperçu.</p></div><a class="button subtle-button" href="/?apercu=1">Prévisualiser ↗</a></div>
+      <form id="record-form" class="form-grid record-form">
+        <input type="hidden" name="id">
+        <label>Rubrique<select name="section" required><option value="education">Formation</option><option value="experience">Expérience</option><option value="skill">Compétence</option><option value="project">Dossier / projet</option><option value="contribution">Contribution</option><option value="certification">Certification</option><option value="language">Langue</option><option value="publication">Publication</option><option value="achievement">Réalisation</option></select></label>
+        <label>Titre<input name="title" required maxlength="180"></label>
+        <label>Thème ou catégorie<input name="category" maxlength="80" list="category-list" placeholder="Ex. Élevage, Outils numériques…"><datalist id="category-list"></datalist></label>
+        <label>Organisation / établissement<input name="organization" maxlength="180"></label>
+        <label>Lieu<input name="location" maxlength="180"></label>
+        <label>Date de début<input name="startDate" placeholder="2024 ou Sept. 2024" maxlength="40"></label>
+        <label>Date de fin<input name="endDate" placeholder="En cours" maxlength="40"></label>
+        <label>Statut ou niveau<input name="status" placeholder="En cours, terminé, niveau B2…" maxlength="100"></label>
+        <label>Lien externe<input name="url" type="url" placeholder="https://…" maxlength="1000"></label>
+        <label class="span-two">Description<textarea name="description" rows="3" maxlength="4000"></textarea></label>
+                <label>Visibilité<select name="visibility"><option value="private">Privé</option><option value="public">Public</option></select></label>
+        <div class="form-actions span-two"><button id="record-submit" class="button primary-button" type="submit">Ajouter l’élément</button><button id="record-cancel" class="button subtle-button" type="button" hidden>Annuler la modification</button></div>
+      </form>
+      <div class="list-tools"><div id="record-tabs" class="record-tabs" role="group" aria-label="Filtrer par rubrique"></div><input id="record-search" type="search" placeholder="Rechercher dans le contenu" aria-label="Rechercher dans le contenu"></div>
+      <div id="records-list" class="managed-list" aria-live="polite"></div>
+    </section>
+
+    <section class="admin-panel" id="documents-panel" aria-labelledby="documents-heading">
+      <div class="panel-heading"><div><p class="eyebrow">FICHIERS & PIÈCES JOINTES</p><h2 id="documents-heading">Documents</h2><p class="muted">Les nouveaux fichiers restent privés jusqu’à ce que vous les publiiez.</p></div></div>
+      <form id="document-form" class="form-grid upload-form" enctype="multipart/form-data">
+        <label>Nom affiché<input name="title" required maxlength="180" placeholder="Ex. Rapport de stage"></label>
+        <label>Catégorie<select name="category"><option value="other">Document professionnel</option><option value="cv_original">CV original (toujours privé)</option><option value="certificate">Attestation / certificat</option><option value="diploma">Diplôme</option><option value="report">Rapport</option><option value="publication">Publication</option><option value="project_image">Image de dossier</option></select></label>
+        <label>Rubrique associée<select id="document-record" name="recordId"><option value="">Aucune rubrique associée</option></select></label>
+        <label>Fichier<input name="file" type="file" required accept=".pdf,.doc,.docx,.odt,.pptx,.xlsx,.txt,.jpg,.jpeg,.png,.webp,.gif"></label>
+        <label class="span-two">Description<textarea name="description" rows="2" maxlength="2000"></textarea></label>
+        <label>Visibilité<select name="visibility"><option value="private">Privé</option><option value="public">Public</option></select></label>
+        <div class="form-actions"><button class="button primary-button" type="submit">Ajouter le document</button></div>
+        <p class="hint span-two">Formats : PDF, DOC/DOCX, ODT, PPTX, XLSX, TXT et images. Taille maximale : 22 Mo. Associez un document à un dossier pour l’y faire apparaître ; une « Image de dossier » devient sa couverture.</p>
+      </form>
+      <div id="documents-list" class="managed-list" aria-live="polite"></div>
+    </section>
+
+    <section class="admin-panel" id="import-panel" aria-labelledby="import-heading">
+      <div class="panel-heading"><div><p class="eyebrow">MISE À JOUR DU PARCOURS</p><h2 id="import-heading">Importer un CV</h2><p class="muted">Le fichier importé reste privé. Relisez et corrigez les suggestions avant de les ajouter au profil.</p></div></div>
+      <form id="import-form" class="import-upload"><label for="cv-file">Choisir un CV (PDF, DOCX, DOC, ODT ou TXT)</label><input id="cv-file" name="file" type="file" accept=".pdf,.docx,.doc,.odt,.txt" required><button class="button primary-button" type="submit">Analyser le CV</button></form>
+      <div id="import-review" class="import-review" hidden>
+        <div class="review-heading"><div><h3>Vérifier les informations extraites</h3><p class="muted" id="import-note"></p></div></div>
+        <fieldset class="import-group"><legend>Profil : cochez ce qui doit remplacer l’existant</legend><div id="import-profile"></div></fieldset>
+        <fieldset class="import-group"><legend>Rubriques : décochez ou corrigez avant d’intégrer</legend><div id="import-records"></div></fieldset>
+        <details><summary>Texte extrait du document</summary><pre id="extracted-text"></pre></details>
+        <div class="form-actions"><button id="apply-import" class="button primary-button" type="button">Intégrer les éléments cochés</button><label class="check-label"><input id="import-publish" type="checkbox"><span>Les publier tout de suite (sinon : brouillons)</span></label></div>
+      </div>
+      <div id="imports-list" class="import-history"></div>
+    </section>
+    <section class="admin-panel" id="account-panel" aria-labelledby="account-heading">
+      <div class="panel-heading"><div><p class="eyebrow">SÉCURITÉ DU COMPTE</p><h2 id="account-heading">Mot de passe</h2><p class="muted">Après modification, votre session actuelle reste active et les autres sessions sont fermées.</p></div></div>
+      <form id="password-form" class="form-grid">
+        <label>Mot de passe actuel<input name="currentPassword" type="password" autocomplete="current-password" required maxlength="1024"></label>
+        <span></span>
+        <label>Nouveau mot de passe<input name="newPassword" type="password" autocomplete="new-password" required minlength="12" maxlength="1024"></label>
+        <label>Confirmer le nouveau mot de passe<input name="confirmPassword" type="password" autocomplete="new-password" required minlength="12" maxlength="1024"></label>
+        <div class="form-actions span-two"><button class="button primary-button" type="submit">Mettre à jour le mot de passe</button></div>
+      </form>
+    </section>
+    <footer class="admin-footer"><span>Les modifications publiques apparaissent aussitôt sur le portfolio.</span><a href="/">Retour au portfolio ↗</a></footer>
+  </main>
+</body>
+</html>

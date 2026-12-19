@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071526"><title>Connexion administrateur — DAO Koboyanda Esaïe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/css/admin.css"><script src="/assets/js/admin.js" defer></script>
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <a class="admin-brand" href="/" aria-label="Retour au portfolio"><span class="brand-mark">D<span>.</span></span><span>DAO KOBOYANDA ESAÏE</span></a>
+    <p class="eyebrow">ESPACE PRIVÉ · PORTFOLIO</p>
+    <h1>Connexion</h1>
+    <p class="muted">Connectez-vous pour modifier le portfolio et ses documents.</p>
+    <form id="login-form" class="form-stack">
+      <label>Adresse e-mail<input name="email" type="email" autocomplete="username" required maxlength="254"></label>
+      <label>Mot de passe<input name="password" type="password" autocomplete="current-password" required maxlength="1024"></label>
+      <p class="form-message" id="login-message" role="alert" aria-live="polite"></p>
+      <button class="button primary-button" type="submit">Ouvrir la session <span aria-hidden="true">↗</span></button>
+    </form>
+    <a class="back-link recovery-link" href="/admin/reset-password">Mot de passe oublié ?</a>
+    <a class="back-link" href="/">← Retour au portfolio</a>
+  </main>
+</body>
+</html>
