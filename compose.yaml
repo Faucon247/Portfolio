@@ -1,0 +1,17 @@
+services:
+  portfolio:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${PORT:-4173}:4173"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4173
+      COOKIE_SECURE: "${COOKIE_SECURE:-0}"
+      ADMIN_EMAIL: "${ADMIN_EMAIL:-}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}"
+    volumes:
+      - portfolio-data:/app/data
+
+volumes:
+  portfolio-data:
