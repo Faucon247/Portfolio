@@ -1,0 +1,12 @@
+# Données privées : base, comptes, documents téléversés
+/data/
+# Secrets et variables d'environnement
+.env
+.env.*
+!.env.example
+# Fichiers sources personnels (CV avec coordonnées, photos originales)
+/originaux/
+# Réglages propres à cette machine
+/.claude/
+node_modules/
+*.log
