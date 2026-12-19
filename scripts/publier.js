@@ -9,7 +9,7 @@ const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8'
 const stop = (message) => { console.error(message); process.exit(1); };
 
 (async () => {
-  if (spawnSync(process.execPath, [path.join(__dirname, 'export-static.js')], { cwd: root, stdio: 'inherit' }).status !== 0) process.exit(1);
+  if (spawnSync(process.execPath, ['--disable-warning=ExperimentalWarning', path.join(__dirname, 'export-static.js')], { cwd: root, stdio: 'inherit' }).status !== 0) process.exit(1);
   const branch = git('branch', '--show-current');
   git('fetch', '--quiet', 'origin');
   if (Number(git('rev-list', '--count', `HEAD..origin/${branch}`))) stop('GitHub contient des modifications absentes de cet ordinateur. Rien n’a été envoyé : récupérez-les d’abord (git pull).');

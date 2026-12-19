@@ -1,12 +1,13 @@
 'use strict';
 // Lance le site sur cet ordinateur et ouvre la connexion. Au premier lancement, crée d'abord le compte.
+process.removeAllListeners('warning'); // Évite les avertissements techniques de Node au milieu de la saisie.
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawn, spawnSync } = require('node:child_process');
 const { DatabaseSync } = require('node:sqlite');
 
 const root = path.resolve(__dirname, '..');
-const server = path.join(root, 'server.js');
+const server = ['--disable-warning=ExperimentalWarning', path.join(root, 'server.js')];
 const database = path.join(path.resolve(process.env.DATA_DIR || path.join(root, 'data')), 'portfolio.sqlite');
 const address = `http://127.0.0.1:${Number(process.env.PORT || 4173)}`;
 
@@ -29,13 +30,13 @@ function openBrowser() {
     console.log('Premier lancement : créez votre accès au Dashboard.');
     console.log('Le mot de passe s’affiche en étoiles et doit compter au moins 12 caractères.\n');
     for (let attempt = 1; !hasAccount(); attempt += 1) {
-      spawnSync(process.execPath, [server, 'setup-admin'], { stdio: 'inherit', cwd: root });
+      spawnSync(process.execPath, [...server, 'setup-admin'], { stdio: 'inherit', cwd: root });
       if (hasAccount()) break;
       if (attempt === 3) { console.error('\nAucun compte créé. Relancez ce fichier pour réessayer.'); process.exitCode = 1; return; }
       console.log('\nRecommençons.\n');
     }
   }
-  const child = spawn(process.execPath, [server], { stdio: 'inherit', cwd: root });
+  const child = spawn(process.execPath, server, { stdio: 'inherit', cwd: root });
   let stopped = false;
   child.on('exit', (code) => { stopped = true; process.exitCode = code || 0; });
   for (let wait = 0; wait < 40 && !stopped; wait += 1) {
