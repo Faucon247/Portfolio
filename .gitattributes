@@ -1,4 +1,7 @@
 * text=auto
 *.webp binary
 *.jpg binary
+*.png binary
+*.pdf binary
+content/documents/** binary
 *.cmd text eol=crlf

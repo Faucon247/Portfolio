@@ -5,7 +5,7 @@ const { execFileSync, spawnSync } = require('node:child_process');
 const readline = require('node:readline/promises');
 
 const root = path.resolve(__dirname, '..');
-const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['inherit', 'pipe', 'inherit'] }).trim();
+const git = (...args) => execFileSync('git', ['-c', 'core.safecrlf=false', ...args], { cwd: root, encoding: 'utf8', stdio: ['inherit', 'pipe', 'inherit'] }).trim();
 const stop = (message) => { console.error(message); process.exit(1); };
 
 (async () => {
