@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071526">
+    <meta name="description" content="Portfolio de DAO Koboyanda Esaïe, élève-ingénieur agronome spécialisé en productions animales et pastoralisme.">
+    <meta property="og:title" content="DAO Koboyanda Esaïe — Portfolio">
+    <meta property="og:description" content="Élève-ingénieur agronome, productions animales et pastoralisme.">
+    <meta property="og:type" content="profile">
+    <title>DAO Koboyanda Esaïe — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/portfolio.css">
+    <link rel="stylesheet" href="assets/css/rubriques.css">
+    <script src="assets/js/interface.js" defer></script>
+    <script src="assets/js/portfolio.js" defer></script>
+  </head>
+  <body class="is-loading">
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <div class="preview-bar" id="preview-bar" hidden><span><strong>Aperçu</strong> — les brouillons ne sont visibles que par vous.</span><a href="/admin">Dashboard</a><a href="/">Version publique</a></div>
+
+    <header class="site-header">
+      <a class="wordmark" href="#accueil" aria-label="DAO Koboyanda Esaïe, accueil">
+        <span class="wordmark-mark" aria-hidden="true">D<span>.</span></span>
+        <span id="wordmark-name">DAO KOBOYANDA ESAÏE</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation-principale" aria-label="Ouvrir le menu">
+        <span></span><span></span>
+      </button>
+      <nav class="main-nav" id="navigation-principale" aria-label="Navigation principale">
+        <a href="#apropos">À propos</a>
+        <a href="#contribution">Contributions</a>
+        <a href="#competences">Compétences</a>
+        <a href="#dossiers">Dossiers</a>
+        <a href="#documents">Documents</a>
+        <a href="#connexion" class="nav-access" data-admin-access hidden>Connexion</a>
+      </nav>
+      <a class="header-cta" href="#dossiers">Explorer le portfolio <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="contenu">
+      <section class="hero section-shell" id="accueil" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> Portfolio · Agronomie & territoires</p>
+          <h1 id="hero-title">Bonjour, je suis <span id="profile-name">DAO Koboyanda Esaïe.</span></h1>
+          <p class="hero-lede" id="profile-tagline">Élève-ingénieur agronome, je m’intéresse aux productions animales et au pastoralisme, à la rencontre du vivant, des pratiques et des territoires.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#dossiers">Voir mes dossiers <span aria-hidden="true">↘</span></a>
+            <a class="button button-secondary" href="cv-dao-koboyanda-esaie.html" data-cv-download>Télécharger mon CV <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-meta" aria-label="Domaines d’étude">
+            <span>Productions animales</span><span class="meta-divider" aria-hidden="true"></span><span>Pastoralisme</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="portrait-frame">
+            <div class="portrait-image-wrap">
+              <picture><source srcset="assets/img/portrait.webp" type="image/webp"><img src="assets/img/portrait.jpg" width="900" height="1200" fetchpriority="high" alt="Portrait de DAO Koboyanda Esaïe en extérieur, bras croisés, portant des lunettes et un pull noir"></picture>
+              <div class="portrait-label"><span class="portrait-label-dot"></span> DAO · Portrait</div>
+            </div>
+            <div class="portrait-note"><span class="note-index">DK</span><span>Observer · comprendre · contribuer</span></div>
+          </div>
+          <span class="hero-ring hero-ring-one" aria-hidden="true"></span>
+          <span class="hero-ring hero-ring-two" aria-hidden="true"></span>
+          <span class="hero-cross" aria-hidden="true">+</span>
+        </div>
+        <a class="scroll-cue mono" href="#apropos"><span></span> Défiler pour explorer</a>
+      </section>
+
+      <section class="section section-about section-shell" id="apropos" aria-labelledby="about-title">
+        <div class="section-heading">
+          <p class="section-kicker">01 — À propos</p>
+          <h2 id="about-title">Une agronomie <em>ancrée dans le réel.</em></h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-intro">
+            <p class="large-copy">Je suis <strong id="profile-role">élève-ingénieur agronome</strong>, spécialisé en <strong id="profile-specialization">productions animales et pastoralisme.</strong></p>
+            <p id="profile-about">Mon parcours me conduit à explorer les équilibres entre élevage, ressources naturelles et modes de vie. Je souhaite contribuer à des réponses attentives aux réalités du terrain et aux besoins des communautés.</p>
+          </div>
+          <div class="about-aside">
+            <div class="aside-line"></div>
+            <p class="mono aside-label">MA CONVICTION</p>
+            <p id="profile-conviction">Des systèmes d’élevage durables commencent par une lecture fine des milieux et par l’écoute de celles et ceux qui les font vivre.</p>
+            <div class="about-signature"><span class="signature-mark">DK</span><span><span id="signature-name">DAO Koboyanda Esaïe</span><small id="signature-role">Élève-ingénieur agronome</small></span></div>
+            <div class="profile-contacts" id="profile-contacts" hidden></div>
+          </div>
+        </div>
+        <div class="about-stats" id="about-stats" aria-label="Domaines principaux">
+          <div><span class="stat-number">01</span><span class="stat-label">Production animale</span></div>
+          <div><span class="stat-number">02</span><span class="stat-label">Pastoralisme</span></div>
+          <div><span class="stat-number">03</span><span class="stat-label">Développement rural</span></div>
+        </div>
+      </section>
+
+      <section class="section contribution-section" id="contribution" aria-labelledby="contribution-title">
+        <div class="section-shell">
+          <div class="section-heading section-heading-split">
+            <div><p class="section-kicker">02 — Contributions</p><h2 id="contribution-title">Relier les savoirs<br><em>aux pratiques.</em></h2></div>
+            <p class="heading-aside">Une démarche à la fois analytique et attentive au contexte, pour faire émerger des pistes utiles aux systèmes d’élevage.</p>
+          </div>
+          <div class="rubrique-bar">
+            <div class="chips" id="contribution-filters" hidden></div>
+            <div class="rail-steps" id="contribution-steps" hidden>
+              <button type="button" id="contribution-prev" aria-label="Contribution précédente">←</button>
+              <span class="mono" id="contribution-position" aria-live="polite"></span>
+              <button type="button" id="contribution-next" aria-label="Contribution suivante">→</button>
+            </div>
+          </div>
+          <div class="contribution-grid" id="contribution-grid" data-loading><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></div>
+          <button class="chip more-button" id="contribution-more" type="button" hidden></button>
+        </div>
+      </section>
+
+      <section class="section section-shell skills-section" id="competences" aria-labelledby="skills-title">
+        <div class="skills-intro">
+          <p class="section-kicker">03 — Compétences</p>
+          <h2 id="skills-title">Des bases solides,<br><em>une curiosité active.</em></h2>
+          <p>Des domaines d’étude qui nourrissent mon regard sur les systèmes de production animale et leur environnement.</p>
+          <div class="chips skills-nav" id="skills-filters" hidden></div>
+        </div>
+        <div class="skills-list" id="skills-list" data-loading><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line"></span></div>
+      </section>
+
+      <section class="section section-shell pathway-section" id="parcours" aria-labelledby="pathway-title" hidden>
+        <div class="section-heading section-heading-split">
+          <div><p class="section-kicker">04 — Parcours</p><h2 id="pathway-title">Une trajectoire <em>qui se construit.</em></h2></div>
+          <p class="heading-aside">Formations, expériences, langues et reconnaissances. Ouvrez une étape pour en lire le détail.</p>
+        </div>
+        <div class="rubrique-bar"><div class="chips" id="pathway-filters" hidden></div></div>
+        <div class="pathway-grid" id="pathway-grid"></div>
+      </section>
+
+      <section class="section projects-section" id="dossiers" aria-labelledby="projects-title">
+        <div class="section-shell">
+          <div class="section-heading section-heading-split">
+            <div><p class="section-kicker">05 — Dossiers</p><h2 id="projects-title">Des sujets à <em>explorer.</em></h2></div>
+            <p class="heading-aside">Quelques axes d’étude à développer au fil du parcours. Chaque dossier s’ouvre sur son contenu et les documents qui l’accompagnent.</p>
+          </div>
+          <div class="project-toolbar" id="project-toolbar" hidden>
+            <label class="search-field"><span class="visually-hidden">Rechercher un dossier</span><input type="search" id="project-search" placeholder="Rechercher un dossier ou un document" autocomplete="off"></label>
+            <label class="select-field"><span>Trier</span><select id="project-sort"><option value="order">Ordre choisi</option><option value="title">Titre A–Z</option><option value="files">Plus documentés</option></select></label>
+            <div class="layout-switch" role="group" aria-label="Affichage des dossiers"><button type="button" data-layout-choice="grid" aria-pressed="true">Grille</button><button type="button" data-layout-choice="list" aria-pressed="false">Liste</button></div>
+          </div>
+          <div class="rubrique-bar"><div class="chips" id="project-filters" hidden></div><span class="mono result-count" id="project-count" aria-live="polite"></span></div>
+          <div class="project-grid" id="projects-grid" data-loading><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></div>
+        </div>
+      </section>
+
+      <section class="section section-shell documents-section" id="documents" aria-labelledby="documents-title">
+        <div class="documents-head">
+          <div class="documents-copy"><p class="section-kicker">06 — Documents</p><h2 id="documents-title">Un aperçu de mon <em>parcours.</em></h2><p>Le CV est généré à partir des informations à jour de ce portfolio. Les documents se consultent ici même ou se téléchargent dans leur format d’origine.</p></div>
+          <div class="document-card">
+            <div class="document-icon" aria-hidden="true"><span>PDF</span><i></i></div>
+            <div class="document-info"><p class="mono">CV · toujours à jour</p><h3 id="cv-card-name">DAO Koboyanda Esaïe</h3><span id="cv-card-role">Élève-ingénieur agronome</span></div>
+            <div class="document-actions"><a class="document-view" id="cv-view" href="#document/cv" hidden>Consulter</a><a class="document-view" id="cv-online" href="cv-dao-koboyanda-esaie.html">Version web</a><a class="document-download" href="cv-dao-koboyanda-esaie.html" data-cv-download aria-label="Télécharger le CV">↓</a></div>
+          </div>
+        </div>
+        <div id="document-library" class="document-library" hidden>
+          <div class="rubrique-bar"><div class="chips" id="document-filters" hidden></div><label class="search-field" id="document-search-box" hidden><span class="visually-hidden">Rechercher un document</span><input type="search" id="document-search" placeholder="Rechercher un document" autocomplete="off"></label></div>
+          <div id="public-documents" class="public-documents"></div>
+        </div>
+      </section>
+
+      <section class="section access-section" id="connexion" aria-labelledby="access-title" hidden>
+        <div class="section-shell access-grid">
+          <div class="access-copy"><p class="section-kicker">07 — Espace privé</p><h2 id="access-title">Gérer le <em>portfolio.</em></h2><p>Connectez-vous pour ouvrir le Dashboard : contributions, compétences, dossiers, documents et CV s’y modifient, puis apparaissent ici aussitôt.</p></div>
+          <div class="access-card">
+            <form id="access-form" class="access-form">
+              <label>Adresse e-mail<input name="email" type="email" autocomplete="username" required maxlength="254"></label>
+              <label>Mot de passe<span class="password-field"><input name="password" type="password" autocomplete="current-password" required maxlength="1024"><button type="button" id="access-reveal" aria-pressed="false">Afficher</button></span></label>
+              <p class="access-message" id="access-message" role="alert"></p>
+              <div class="access-actions"><button class="button button-primary" type="submit" id="access-submit">Se connecter</button><a href="/admin/reset-password">Mot de passe oublié ?</a></div>
+            </form>
+            <div class="access-session" id="access-session" hidden>
+              <p class="access-state"><span class="status-dot"></span> Session ouverte</p>
+              <p id="access-email"></p>
+              <div class="access-actions"><a class="button button-primary" href="/admin">Ouvrir le Dashboard <span aria-hidden="true">↗</span></a><button class="button button-secondary" type="button" id="access-logout">Se déconnecter</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="togo-section" id="togo" aria-labelledby="togo-title">
+        <h2 class="visually-hidden" id="togo-title">Le Togo : sa carte et son sceau national</h2>
+        <div class="togo-glow togo-glow-green" aria-hidden="true"></div><div class="togo-glow togo-glow-red" aria-hidden="true"></div>
+        <div class="togo-float">
+          <div class="togo-neon" aria-hidden="true"></div>
+          <div class="togo-stage" id="togo-stage" role="button" tabindex="0" aria-label="Retourner la carte : le territoire d’un côté, le sceau national de l’autre">
+            <div class="togo-card" id="togo-card" aria-hidden="true">
+              <i class="togo-edge"></i><i class="togo-edge"></i><i class="togo-edge"></i><i class="togo-edge"></i>
+              <div class="togo-face togo-front"><img src="assets/img/togo-carte.svg" width="292" height="640" alt="" draggable="false"></div>
+              <div class="togo-face togo-back"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2d/Armoiries_du_Togo.svg" alt="" draggable="false" decoding="async"><span class="mono">République togolaise</span></div>
+            </div>
+          </div>
+          <div class="togo-floor" aria-hidden="true"></div>
+        </div>
+        <div class="togo-panel">
+          <p class="togo-caption" id="togo-caption"><strong>Le territoire</strong><span>Du golfe de Guinée aux savanes du nord</span></p>
+          <div class="togo-controls" role="group" aria-label="Commandes de la carte"><button type="button" data-face="carte" aria-pressed="true">Carte</button><button type="button" data-face="sceau" aria-pressed="false">Sceau</button><button type="button" id="togo-pause" aria-label="Arrêter la rotation"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="icon-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="icon-play" d="M4.5 2.5 13 8l-8.5 5.5z"/></svg></button></div>
+        </div>
+        <p class="togo-hint">Faites glisser la carte pour la lancer, cliquez pour la retourner.</p>
+        <p class="togo-credit mono">Sceau : Edem Fiadjoe · <a href="https://commons.wikimedia.org/wiki/File:Armoiries_du_Togo.svg" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>
+      </section>
+    </main>
+
+    <footer class="site-footer section-shell"><a class="footer-mark" href="#accueil">DK<span>.</span></a><p><span id="footer-name">DAO Koboyanda Esaïe</span> <span class="footer-separator">—</span> Portfolio personnel</p><div class="footer-links"><a href="#connexion" class="mono" data-admin-access hidden>Connexion</a><a href="#accueil" class="back-top mono">Retour en haut ↑</a></div></footer>
+
+    <aside class="floating-dock" aria-label="Raccourcis et préférences">
+      <a href="#accueil" aria-label="Accueil" data-tooltip="Accueil" class="dock-icon dock-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></a>
+      <span class="dock-divider" aria-hidden="true"></span>
+      <a href="#documents" aria-label="Documents" data-tooltip="Documents" class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.75h8l4 4V20a.75.75 0 0 1-.75.75h-11A.75.75 0 0 1 5.5 20V4.5A.75.75 0 0 1 6.25 3.75Z"/><path d="M14 4v4h4M8.5 13h7m-7 3h7"/></svg></a>
+      <a href="#accueil" hidden data-network="linkedin_url" target="_blank" rel="noopener noreferrer" aria-label="Profil LinkedIn" data-tooltip="LinkedIn" class="dock-icon dock-icon-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+      <a href="#accueil" hidden data-network="github_url" target="_blank" rel="noopener noreferrer" aria-label="Profil GitHub" data-tooltip="GitHub" class="dock-icon dock-icon-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.82c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.75-1.31-3.75-1.31-.5-1.29-1.25-1.63-1.25-1.63-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.62 1.23 3.26.94.1-.73.39-1.23.71-1.52-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.08 1.15a10.72 10.72 0 0 1 5.6 0c2.14-1.45 3.09-1.15 3.09-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.3-2.61 5.25-5.1 5.53.4.35.75 1.03.75 2.08v3.07c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg></a>
+      <a href="#connexion" hidden data-admin-access aria-label="Connexion" data-tooltip="Connexion" class="dock-icon dock-admin"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></svg></a>
+      <button class="theme-toggle" type="button" aria-label="Activer le thème clair" data-tooltip="Changer de thème"><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.7"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.4 8.4 0 0 1 8.8 3.8 8.8 8.8 0 1 0 20.2 15.2Z"/></svg></button>
+    </aside>
+
+    <dialog class="fiche" id="fiche" aria-labelledby="fiche-title">
+      <div class="fiche-sheet">
+        <header class="fiche-header">
+          <button type="button" class="fiche-button" id="fiche-back" hidden aria-label="Revenir à la fiche précédente">←</button>
+          <div class="fiche-heading"><p class="section-kicker" id="fiche-kicker"></p><h2 id="fiche-title"></h2></div>
+          <div class="fiche-actions" id="fiche-actions"></div>
+          <button type="button" class="fiche-button" id="fiche-close" aria-label="Fermer">✕</button>
+        </header>
+        <div class="fiche-body" id="fiche-body" tabindex="-1"></div>
+        <footer class="fiche-nav" id="fiche-nav"><button type="button" class="chip" id="fiche-prev">← Précédent</button><span class="mono" id="fiche-position"></span><button type="button" class="chip" id="fiche-next">Suivant →</button></footer>
+      </div>
+    </dialog>
+    <template id="art-pasture"><div class="sun-orbit"></div><div class="horizon"></div><div class="grass grass-one"></div><div class="grass grass-two"></div><div class="grass grass-three"></div></template>
+    <template id="art-herd"><svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice"><path d="M0 178 Q120 146 240 182 T600 166 V260 H0Z" fill="#132d49"/><path d="M0 205 Q130 178 295 211 T600 191 V260 H0Z" fill="#173a4d"/><g fill="#aebccd" opacity=".82"><ellipse cx="210" cy="160" rx="38" ry="20"/><circle cx="246" cy="151" r="13"/><ellipse cx="310" cy="174" rx="35" ry="18"/><circle cx="342" cy="166" r="12"/><ellipse cx="395" cy="151" rx="40" ry="20"/><circle cx="431" cy="143" r="13"/></g><g stroke="#aebccd" stroke-width="5" opacity=".72"><path d="M189 174v38m30-38v38m-25-38v38m105-24v34m29-34v34m-22-34v34m70-57v41m31-41v41m-23-41v41"/></g><circle cx="454" cy="75" r="29" fill="#00a86b" opacity=".38"/></svg></template>
+    <template id="art-forage"><svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice"><path d="M0 208 C138 180 230 216 338 184 C424 159 522 186 600 163 V260 H0Z" fill="#112e43"/><path d="M0 228 C117 203 244 240 360 206 C460 176 543 213 600 189 V260 H0Z" fill="#173a4d"/><g fill="none" stroke="#00a86b" stroke-linecap="round"><path d="M115 220 Q91 159 70 126M115 220Q130 144 155 105M195 218Q178 170 171 140M275 211Q296 157 330 127M361 207Q358 147 384 104M448 198Q465 155 492 131" stroke-width="5"/><path d="M70 126l-17-23m17 23 12-26m76 5 17-23m-17 23-21-14m34 49-15-22m15 22 17-19m142 6-8-25m8 25 25-12m29-31-7-25m7 25 22-18m85 45-5-22m5 22 18-16" stroke-width="4"/></g><circle cx="474" cy="66" r="25" fill="#0b7a57" opacity=".55"/></svg></template>
+    <noscript><p class="noscript">Activez JavaScript pour parcourir les dossiers, ou consultez le <a href="cv-dao-koboyanda-esaie.html">CV en ligne</a>.</p></noscript>
+  </body>
+</html>
