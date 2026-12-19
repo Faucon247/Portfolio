@@ -13,7 +13,7 @@ Sous Windows, double-cliquez sur `Dashboard.cmd` pour lancer le site et ouvrir l
 - **Documents** : PDF, DOC/DOCX, ODT, PPTX, XLSX, TXT et images, jusqu’à 22 Mo. Associez un document à un dossier pour l’y faire apparaître ; une « Image de dossier » en devient la couverture.
 - **Importer un CV** : PDF, DOCX, ODT et TXT sont analysés ; un fichier DOC est conservé mais doit être saisi à la main. Vérifiez, corrigez et décochez les éléments avant de les intégrer. Le fichier d’origine reste toujours privé.
 
-Un élément privé est un brouillon : « Prévisualiser » montre le portfolio avec les brouillons, « Voir mon portfolio » montre le site tel que le public le voit.
+Un élément privé est un brouillon : « Prévisualiser » montre le portfolio avec les brouillons, « Voir mon portfolio » montre le site tel que le public le voit. « Publier les brouillons affichés » rend publics en une fois tous les brouillons de la rubrique choisie.
 
 ## Mot de passe
 

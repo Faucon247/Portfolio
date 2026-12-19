@@ -87,6 +87,11 @@
     }));
     const query = state.query.trim().toLocaleLowerCase('fr');
     const records = allRecords.filter((row) => (!state.tab || row.section === state.tab) && (!query || `${row.title} ${row.category} ${row.organization} ${row.description}`.toLocaleLowerCase('fr').includes(query)));
+    const drafts = records.filter((row) => row.visibility !== 'public');
+    const bulk = $('#publish-drafts');
+    bulk.hidden = !drafts.length;
+    bulk.dataset.ids = drafts.map((row) => row.id).join(',');
+    bulk.textContent = drafts.length > 1 ? `Publier les ${drafts.length} brouillons affichés` : 'Publier le brouillon affiché';
     list.replaceChildren();
     if (!records.length) { list.append(element('p','muted',allRecords.length ? 'Aucun élément ne correspond.' : 'Aucun élément enregistré.')); return; }
     records.forEach((record) => {
@@ -327,6 +332,20 @@
         await refreshSite();
         showMessage(id ? 'Élément modifié.' : 'Élément ajouté.');
       } catch (error) { showMessage(error.message,true); }
+    });
+    $('#publish-drafts')?.addEventListener('click',async (event) => {
+      const button = event.currentTarget;
+      const drafts = button.dataset.ids.split(',').map((id) => state.site.records.find((row) => row.id === id)).filter(Boolean);
+      const unfinished = drafts.filter((row) => /\[[^\]]+\]/.test(`${row.title} ${row.description}`));
+      if (unfinished.length) { showMessage(`À compléter avant de publier, un texte entre crochets est resté dans : ${unfinished.map((row) => `« ${row.title} »`).join(', ')}.`,true); return; }
+      if (!drafts.length || !window.confirm(`Rendre ${drafts.length > 1 ? `ces ${drafts.length} éléments publics` : 'cet élément public'} ?`)) return;
+      button.disabled = true;
+      try {
+        for (const row of drafts) await request(`/api/admin/records/${encodeURIComponent(row.id)}`,{method:'PUT',body:JSON.stringify({visibility:'public'})});
+        showMessage(drafts.length > 1 ? `${drafts.length} éléments publiés.` : 'Élément publié.');
+      } catch (error) { showMessage(error.message,true); }
+      await refreshSite().catch(() => {});
+      button.disabled = false;
     });
     $('#records-list')?.addEventListener('click',async (event) => {
       const button = event.target.closest('[data-action]');
