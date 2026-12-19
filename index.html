@@ -8,6 +8,8 @@
     <meta property="og:title" content="DAO Koboyanda Esaïe — Portfolio">
     <meta property="og:description" content="Élève-ingénieur agronome, productions animales et pastoralisme.">
     <meta property="og:type" content="profile">
+  <!-- Adresse du site complet (avec serveur). Sur GitHub Pages, « Connexion » y mène ; vide, elle reste masquée. -->
+  <meta name="portfolio-dashboard" content="">
     <title>DAO Koboyanda Esaïe — Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -166,7 +168,7 @@
 
       <section class="section access-section" id="connexion" aria-labelledby="access-title" hidden>
         <div class="section-shell access-grid">
-          <div class="access-copy"><p class="section-kicker">07 — Espace privé</p><h2 id="access-title">Gérer le <em>portfolio.</em></h2><p>Connectez-vous pour ouvrir le Dashboard : contributions, compétences, dossiers, documents et CV s’y modifient, puis apparaissent ici aussitôt.</p></div>
+          <div class="access-copy"><p class="section-kicker">07 — Espace privé</p><h2 id="access-title">Gérer le <em>portfolio.</em></h2><p>Connectez-vous pour ouvrir le Dashboard et modifier les contributions, les compétences, les dossiers, les documents et le CV.</p></div>
           <div class="access-card">
             <form id="access-form" class="access-form">
               <label>Adresse e-mail<input name="email" type="email" autocomplete="username" required maxlength="254"></label>
@@ -178,6 +180,11 @@
               <p class="access-state"><span class="status-dot"></span> Session ouverte</p>
               <p id="access-email"></p>
               <div class="access-actions"><a class="button button-primary" href="/admin">Ouvrir le Dashboard <span aria-hidden="true">↗</span></a><button class="button button-secondary" type="button" id="access-logout">Se déconnecter</button></div>
+            </div>
+            <div class="access-session" id="access-remote" hidden>
+              <p class="access-state">Accès réservé</p>
+              <p class="access-note">La connexion s’ouvre sur le site complet, qui vérifie votre mot de passe.</p>
+              <div class="access-actions"><a class="button button-primary" id="access-remote-link" href="#connexion">Se connecter <span aria-hidden="true">↗</span></a></div>
             </div>
           </div>
         </div>

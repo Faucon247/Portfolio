@@ -381,10 +381,23 @@
     const access = $$('[data-admin-access]');
     const section = $('#connexion');
     const session = online && await fetch('/api/auth/session', { credentials: 'same-origin', cache: 'no-store' }).then((response) => response.json()).catch(() => null);
-    const appears = section.hidden && Boolean(session);
-    section.hidden = !session;
-    access.forEach((link) => { link.hidden = !session; });
-    if (!session) return; // Hébergement statique : pas de serveur, donc pas de connexion possible.
+    // Hébergement statique : pas de serveur ici, la connexion se fait sur le site complet s'il est renseigné.
+    const remote = session ? null : safeUrl($('meta[name="portfolio-dashboard"]')?.content);
+    const available = Boolean(session || remote);
+    const appears = section.hidden && available;
+    section.hidden = !available;
+    access.forEach((link) => { link.hidden = !available; });
+    if (!available) return;
+    const reveal = () => { renumber(); if (location.hash === '#connexion') section.scrollIntoView(); };
+    $('#access-remote').hidden = !remote;
+    if (remote) {
+      $('#access-form').hidden = true;
+      $('#access-remote-link').href = new URL('/#connexion', remote).href;
+      $('.header-cta').href = '#connexion';
+      fill($('.header-cta'), 'Connexion ', hidden('↗'));
+      if (appears) reveal();
+      return;
+    }
     const signedIn = Boolean(session.authenticated);
     csrfToken = session.csrfToken || '';
     document.body.classList.toggle('is-admin', signedIn);
@@ -399,7 +412,7 @@
     const cta = $('.header-cta');
     cta.href = signedIn ? '/admin' : '#connexion';
     fill(cta, signedIn ? 'Retour au Dashboard ' : 'Connexion ', hidden('↗'));
-    if (appears) { renumber(); if (location.hash === '#connexion') section.scrollIntoView(); }
+    if (appears) reveal();
   }
   async function post(url, body) {
     let response;
