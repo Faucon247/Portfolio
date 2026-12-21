@@ -634,6 +634,6 @@ globalThis.PORTFOLIO_CONTENU = {
     }
   ],
   "documents": [],
-  "updatedAt": "2026-12-19T18:41:10.322Z",
+  "updatedAt": "2026-12-21T17:03:00.734Z",
   "cv": "content/cv.pdf"
 };
